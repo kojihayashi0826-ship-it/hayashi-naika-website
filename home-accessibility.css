@@ -16,8 +16,6 @@ html[data-hero-layout="panorama"] #top :is(.hero-title-group,.hero-lead,.hero-le
 html[data-hero-layout="panorama"] #top .slideshow-image { mask-image:none!important; -webkit-mask-image:none!important; }
 body.panorama-home .seo-summary p { font-size:16px; line-height:1.9; }
 body.panorama-home .symptom-link { color:#254734; text-decoration:underline; text-underline-offset:.2em; }
-.clinic-slideshow .slideshow-photo-toggle { position:absolute; bottom:16px; right:16px; z-index:4; min-height:44px; padding:10px 16px; border:1px solid #3e5749; border-radius:6px; background:#fff; color:#254734; font:600 16px/1.5 var(--sans); cursor:pointer; }
-.clinic-slideshow .slideshow-photo-toggle[hidden] { display:none; }
 .clinic-slideshow button:focus-visible, .home-status-inner a:focus-visible { outline:3px solid #254734; outline-offset:4px; }
 .access-info dl .access-facilities { grid-template-columns:1fr; }
 .access-info .access-facilities dt { margin-bottom:6px; font-size:16px; }
@@ -39,6 +37,5 @@ body.panorama-home .symptom-link { color:#254734; text-decoration:underline; tex
 @media (max-width:640px) {
   html[data-hero-layout="panorama"] #top .hero-lead strong { font-size:20px; }
   html[data-hero-layout="panorama"] #top .panorama-caption { font-size:16px; gap:4px 16px; }
-  .clinic-slideshow .slideshow-photo-toggle { bottom:8px; right:8px; padding:8px 12px; }
 }
-@media print { .home-status-strip, .slideshow-photo-toggle { display:none!important; } }
+@media print { .home-status-strip { display:none!important; } }

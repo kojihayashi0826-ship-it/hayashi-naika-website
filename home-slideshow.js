@@ -60,7 +60,6 @@
       resources.delete(el);el.remove();
     }
     const videoToggle=button('',togglePlayback);videoToggle.className='slideshow-video-toggle';videoToggle.hidden=true;
-    const photoToggle=button('',togglePlayback);photoToggle.className='slideshow-photo-toggle';
     function schedule(){
       clear();
       if(isVideo(active)){
@@ -77,8 +76,6 @@
     function sync(){
       root.setAttribute('aria-description',slides.length>1?'左右の矢印キーでスライドを切り替え。スペースキーで再生・一時停止できます。':hasVideo?'スペースキーまたは動画のボタンで再生・一時停止できます。':'');
       videoToggle.hidden=!isVideo(active);
-      photoToggle.hidden=isVideo(active) || slides.length<2;
-      photoToggle.textContent=paused || motionBlocked() ? '写真の切り替えを再開' : '写真の切り替えを停止';
       const playing=playbackAllowed() && !blocked;
       videoToggle.dataset.playing=String(playing);
       videoToggle.textContent=playing?'Ⅱ':'▶';
@@ -97,7 +94,7 @@
       const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',direction<0?'M15 6 6 16l9 10':'m9 6 9 10-9 10');svg.append(path);b.append(svg);return b;
     }
     controls.append(arrow(-1,hasVideo?'前のスライド':'前の写真'),arrow(1,hasVideo?'次のスライド':'次の写真'));sync();
-    root.append(stage,controls,photoToggle,videoToggle,state);
+    root.append(stage,controls,videoToggle,state);
     async function show(next,manual=false,failures=0) {
       clear();cancelPending?.();const ticket=++request;const item=slides[next];const video=videoAsset(item.src);const img=video?document.createElement('video'):new Image();resources.add(img);
       if(isVideo(active))active.pause();
@@ -164,7 +161,7 @@
     const blur=e=>{if(!root.contains(e.relatedTarget)){focused=false;schedule();}};
     root.addEventListener('pointerdown',pointer);root.addEventListener('pointerenter',enter);root.addEventListener('pointerleave',leave);root.addEventListener('focusin',focus);root.addEventListener('focusout',blur);
     document.addEventListener('visibilitychange',visibility);media.addEventListener('change',motion);show(0);
-    return ()=>{disposed=true;request++;cancelPending?.();resizeObserver?.disconnect();window.removeEventListener('resize',resize);frames.forEach(cancelAnimationFrame);frames.clear();resources.forEach(release);active=null;videoToggle.removeEventListener('click',togglePlayback);photoToggle.removeEventListener('click',togglePlayback);root.removeEventListener('keydown',keyboard);timers.forEach(clearTimeout);timers.clear();document.removeEventListener('visibilitychange',visibility);media.removeEventListener('change',motion);root.removeEventListener('pointerdown',pointer);root.removeEventListener('pointerenter',enter);root.removeEventListener('pointerleave',leave);root.removeEventListener('focusin',focus);root.removeEventListener('focusout',blur);};
+    return ()=>{disposed=true;request++;cancelPending?.();resizeObserver?.disconnect();window.removeEventListener('resize',resize);frames.forEach(cancelAnimationFrame);frames.clear();resources.forEach(release);active=null;videoToggle.removeEventListener('click',togglePlayback);root.removeEventListener('keydown',keyboard);timers.forEach(clearTimeout);timers.clear();document.removeEventListener('visibilitychange',visibility);media.removeEventListener('change',motion);root.removeEventListener('pointerdown',pointer);root.removeEventListener('pointerenter',enter);root.removeEventListener('pointerleave',leave);root.removeEventListener('focusin',focus);root.removeEventListener('focusout',blur);};
   }
   window.ClinicContent = Object.freeze({...base, slideshow});
 })();

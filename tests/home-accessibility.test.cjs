@@ -45,22 +45,25 @@ async function run(){
    await waitFor(current);
    assert.equal(current().style.opacity,'1','The first photo is immediately opaque');
    assert.equal(current().style.getPropertyValue('--slideshow-fade-duration'),'0ms');
-   const button=()=>q('.slideshow-photo-toggle');
-   assert.equal(button().hidden,false);
-   if(!reduced)button().click();
-   assert.equal(button().textContent,'写真の切り替えを再開');
+   const root=q('[data-hero-slideshow]');
+   const pressSpace=()=>root.dispatchEvent(new w.KeyboardEvent('keydown',{key:' ',bubbles:true}));
+   function assertPhotoControls(){
+    const visibleButtons=[...root.querySelectorAll('button')].filter(b=>!b.closest('[hidden]'));
+    assert.deepEqual(visibleButtons.map(b=>b.getAttribute('aria-label')),['前の写真','次の写真']);
+   }
+   assertPhotoControls();
+   if(!reduced)pressSpace();
    const first=current();await sleep(1150);assert.equal(current(),first,'Paused photos do not advance');
    q('[aria-label="次の写真"]').click();await waitFor(()=>current()!==first);
    assert.equal(first.style.opacity,'1','Crossfade never fades both photos to white');
-   await sleep(300);assert.equal(button().textContent,'写真の切り替えを再開');
-   const second=current();await sleep(1100);assert.equal(current(),second,'Manual arrows preserve pause');
+   const second=current();await sleep(1400);assert.equal(current(),second,'Manual arrows preserve pause');
    w.dispatchEvent(new w.PageTransitionEvent('pagehide',{persisted:true}));
    w.dispatchEvent(new w.PageTransitionEvent('pageshow',{persisted:true}));await waitFor(current);
-   assert.equal(button().textContent,'写真の切り替えを再開','History/tab lifecycle preserves the visitor pause');
-   button().click();assert.equal(button().textContent,'写真の切り替えを停止');
-   const resumed=current();await waitFor(()=>current()!==resumed,1600);
-   q('[data-hero-slideshow]').dispatchEvent(new w.KeyboardEvent('keydown',{key:' ',bubbles:true}));
-   assert.equal(button().textContent,'写真の切り替えを再開');
+   const restored=current();await sleep(1150);
+   assert.equal(current(),restored,'History/tab lifecycle preserves the visitor pause');
+   assertPhotoControls();
+   pressSpace();await waitFor(()=>current()!==restored,1600);
+   assertPhotoControls();
    assert.deepEqual(page.errors,[]);
   } finally {page.dom.window.close();}
  }
